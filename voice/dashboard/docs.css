@@ -1,0 +1,69 @@
+/* The agents' guide at /docs (dashboard/docs.py): clean, readable, matching dashboard light and dark tokens */
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --line: #dfe5ef;
+  --code: #eef2f7;
+  --accent: #0284c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0e14;
+    --surface: #131822;
+    --fg: #f1f5f9;
+    --muted: #8b97ab;
+    --line: rgba(255, 255, 255, 0.1);
+    --code: #1a212e;
+    --accent: #38bdf8;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15.5px/1.65 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main {
+  max-width: 960px;
+  margin: 24px auto 48px;
+  padding: 28px 30px 44px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+nav {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 1.75rem; letter-spacing: -0.02em; margin: 0.3em 0 0.4em; }
+h2 { margin-top: 1.8em; border-bottom: 1px solid var(--line); padding-bottom: 0.25em; font-size: 1.25rem; }
+code {
+  font: 0.86em/1.4 ui-monospace, "SFMono-Regular", Menlo, monospace;
+  background: var(--code);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+pre {
+  background: var(--code);
+  border: 1px solid var(--line);
+  padding: 13px 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+pre code { padding: 0; background: none; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 0.7em 0 1.2em; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code); font-weight: 600; }
+li { margin: 0.25em 0; }
+@media (max-width: 680px) {
+  main { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 18px 16px 40px; }
+}

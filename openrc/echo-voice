@@ -1,0 +1,42 @@
+#!/sbin/openrc-run
+# echo-voice: the Echo's voice assistant (voice/server.py), as an OpenRC *user* service: started at login (user
+# "default" runlevel) and started again within seconds whenever it exits.  No health check: a restart cuts a phone
+# call, a live talk or a recording, so only an exit restarts it.  It connects to the Echo again by itself after an
+# Echo reboot (core/link.py).  Installed by `../start-all.sh install`; then start-all.sh start/stop/restart voice go
+# through it.  Log: voice/server.log (appended; moved to server.log.1 past 20 MB).
+
+name="echo-voice"
+description="Echo voice assistant (Wyoming, speech, music commands, calls)"
+
+: "${ECHO_STATION:=$HOME/echo_station}"
+: "${ECHO_VOICE_LOG:=${ECHO_STATION}/voice/server.log}"
+
+supervisor=supervise-daemon
+command="${ECHO_STATION}/start-all.sh"
+command_args="run voice"           # voice/run.sh in the foreground, with the arguments start-all.sh builds
+pidfile="${XDG_RUNTIME_DIR}/echo-voice.pid"
+output_log="${ECHO_VOICE_LOG}"
+error_log="${ECHO_VOICE_LOG}"
+
+respawn_delay=5
+respawn_max=0
+respawn_period=60
+
+depend() {
+	after echo-musicbridge
+}
+
+start_pre() {
+	if [ ! -x "${ECHO_STATION}/voice/.venv/bin/python" ]; then
+		eerror "${ECHO_STATION}/voice/.venv is missing"
+		return 1
+	fi
+	if pgrep -f 'server.py [0-9]' >/dev/null 2>&1; then
+		eerror "a voice server started outside this service is running: stop it first (pgrep -af 'server.py [0-9]')"
+		return 1
+	fi
+	if [ -f "${ECHO_VOICE_LOG}" ] && [ "$(stat -c %s "${ECHO_VOICE_LOG}")" -gt 20000000 ]; then
+		mv -f "${ECHO_VOICE_LOG}" "${ECHO_VOICE_LOG}.1"
+	fi
+	return 0
+}

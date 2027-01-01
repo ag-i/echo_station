@@ -1,0 +1,1 @@
+--phone-listen 172.16.99.130:4010 --phone-allow 172.16.99.1 --phone-advertise 172.16.99.130:4010 --phone-ami 192.168.10.1:5038 --phone-ami-secret-file .phone_ami_secret --phone-callerid +911140000001 --phone-mic-target -20 --phone-mic-max-db 45

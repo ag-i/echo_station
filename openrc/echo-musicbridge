@@ -1,0 +1,50 @@
+#!/sbin/openrc-run
+# echo-musicbridge: the Echo's music bridge (DeskStation's music on the Echo, voice/musicbridge), as an OpenRC *user*
+# service: started at login (user "default" runlevel), started again within seconds whenever it exits, and restarted
+# when its HTTP API stops answering.  Installed by `../start-all.sh install`; then start-all.sh start/stop/restart
+# bridge go through it.  Log: voice/musicbridge/bridge.log (appended; moved to bridge.log.1 past 20 MB).
+#
+# What it recovers from by itself (voice/musicbridge/README.md "Restarts"): the phone or Prism restarting (it joins
+# again within 5 s), the Echo rebooting (it dials it again within 20 s; paired, so the Echo's "without pairing" setting
+# does not matter), and this PC rebooting (this service).
+
+name="echo-musicbridge"
+description="Echo music bridge: DeskStation's music on the Echo over Sendspin"
+
+: "${ECHO_STATION:=$HOME/echo_station}"
+: "${ECHO_BRIDGE_LOG:=${ECHO_STATION}/voice/musicbridge/bridge.log}"
+
+supervisor=supervise-daemon
+command="${ECHO_STATION}/start-all.sh"
+command_args="run bridge"          # the bridge in the foreground, with the same arguments start-all.sh gives it
+pidfile="${XDG_RUNTIME_DIR}/echo-musicbridge.pid"
+output_log="${ECHO_BRIDGE_LOG}"
+error_log="${ECHO_BRIDGE_LOG}"
+
+respawn_delay=3
+respawn_max=0                      # never give up: it waits for the phone and the Echo itself, a crash loop is a bug
+respawn_period=60
+
+start_pre() {
+	if [ ! -x "${ECHO_STATION}/voice/musicbridge/.venv/bin/python" ]; then
+		eerror "${ECHO_STATION}/voice/musicbridge/.venv is missing (see voice/musicbridge/README.md)"
+		return 1
+	fi
+	# one bridge at a time: one started by hand (start-all.sh before `install`) holds port 4301
+	if pgrep -f 'bridge.py [0-9]' >/dev/null 2>&1; then
+		eerror "a music bridge started outside this service is running: stop it first (pgrep -af 'bridge.py [0-9]')"
+		return 1
+	fi
+	if [ -f "${ECHO_BRIDGE_LOG}" ] && [ "$(stat -c %s "${ECHO_BRIDGE_LOG}")" -gt 20000000 ]; then
+		mv -f "${ECHO_BRIDGE_LOG}" "${ECHO_BRIDGE_LOG}.1"
+	fi
+	return 0
+}
+
+# /debug answers from memory (no phone or Echo call in it), so a failure means the bridge itself is stuck.
+# OpenRC 0.64 runs this without user mode: it uses nothing from conf.d.
+healthcheck_delay=90
+healthcheck_timer=60
+healthcheck() {
+	curl -s -m 15 -o /dev/null http://127.0.0.1:4301/debug
+}

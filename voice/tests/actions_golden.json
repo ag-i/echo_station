@@ -1,0 +1,857 @@
+{
+ "is the power on?": {
+  "did": [],
+  "said": [
+   "Power said."
+  ]
+ },
+ "what's the temperature?": {
+  "did": [],
+  "said": [
+   "Climate temperature."
+  ]
+ },
+ "server room humidity": {
+  "did": [],
+  "said": [
+   "Climate humidity."
+  ]
+ },
+ "make the light ring blue": {
+  "did": [
+   [
+    "ring",
+    "color",
+    "#0000ff"
+   ],
+   [
+    "event",
+    "ring",
+    "color #0000ff: Ring said."
+   ]
+  ],
+  "said": [
+   "Ring said."
+  ]
+ },
+ "turn off the light ring": {
+  "did": [
+   [
+    "ring",
+    "off",
+    null
+   ],
+   [
+    "event",
+    "ring",
+    "off : Ring said."
+   ]
+  ],
+  "said": [
+   "Ring said."
+  ]
+ },
+ "change the wake word to Alexa": {
+  "did": [
+   [
+    "wake",
+    "Alexa"
+   ],
+   [
+    "event",
+    "wake word",
+    "Wake said."
+   ]
+  ],
+  "said": [
+   "Wake said."
+  ]
+ },
+ "make Ziggy the second wake word": {
+  "did": [
+   [
+    "second",
+    "Ziggy"
+   ],
+   [
+    "event",
+    "wake word",
+    "Second said."
+   ]
+  ],
+  "said": [
+   "Second said."
+  ]
+ },
+ "remove the second wake word": {
+  "did": [
+   [
+    "second",
+    ""
+   ],
+   [
+    "event",
+    "wake word",
+    "Second said."
+   ]
+  ],
+  "said": [
+   "Second said."
+  ]
+ },
+ "which wake words do I have?": {
+  "did": [
+   [
+    "event",
+    "wake word",
+    "Words said."
+   ]
+  ],
+  "said": [
+   "Words said."
+  ]
+ },
+ "play on the echo": {
+  "did": [
+   [
+    "event",
+    "music",
+    "phone stream to the Echo: Music Station is already playing on the Echo."
+   ]
+  ],
+  "said": [
+   "Music Station is already playing on the Echo."
+  ]
+ },
+ "play on desk station": {
+  "did": [
+   [
+    "POST",
+    "/netplay",
+    {
+     "on": false
+    }
+   ],
+   [
+    "event",
+    "music",
+    "phone stream to DeskStation: Moved to DeskStation."
+   ]
+  ],
+  "said": [
+   "Moved to DeskStation."
+  ]
+ },
+ "play Tum Hi Ho on the echo": {
+  "did": [
+   [
+    "POST",
+    "/play",
+    {
+     "query": "Tum Hi Ho",
+     "where": "echo"
+    }
+   ]
+  ],
+  "said": [
+   "Playing Tum Hi Ho, by Someone."
+  ]
+ },
+ "play Kesariya on deskstation": {
+  "did": [
+   [
+    "POST",
+    "/play",
+    {
+     "query": "Kesariya",
+     "where": "desk"
+    }
+   ]
+  ],
+  "said": [
+   "Playing Kesariya, by Someone on DeskStation."
+  ]
+ },
+ "reset the music": {
+  "did": [
+   [
+    "POST",
+    "/netplay",
+    {
+     "on": false
+    }
+   ],
+   [
+    "event",
+    "music",
+    "phone stream to DeskStation: Moved to DeskStation."
+   ]
+  ],
+  "said": [
+   "Moved to DeskStation."
+  ]
+ },
+ "turn on bluetooth": {
+  "did": [
+   [
+    "bt",
+    "pair"
+   ],
+   [
+    "event",
+    "bluetooth",
+    "pair: Bluetooth pair."
+   ]
+  ],
+  "said": [
+   "Bluetooth pair."
+  ]
+ },
+ "disconnect bluetooth": {
+  "did": [
+   [
+    "llm",
+    "disconnect bluetooth"
+   ]
+  ],
+  "said": [
+   "An answer."
+  ]
+ },
+ "pair a phone with bluetooth": {
+  "did": [
+   [
+    "bt",
+    "pair"
+   ],
+   [
+    "event",
+    "bluetooth",
+    "pair: Bluetooth pair."
+   ]
+  ],
+  "said": [
+   "Bluetooth pair."
+  ]
+ },
+ "volume 3": {
+  "did": [
+   [
+    "POST",
+    "/volume",
+    {
+     "percent": 30
+    }
+   ]
+  ],
+  "said": [
+   "Volume 4."
+  ]
+ },
+ "volume up": {
+  "did": [
+   [
+    "POST",
+    "/volume",
+    {
+     "delta": 20
+    }
+   ]
+  ],
+  "said": [
+   "Volume 4."
+  ]
+ },
+ "turn it down": {
+  "did": [
+   [
+    "POST",
+    "/volume",
+    {
+     "delta": -20
+    }
+   ]
+  ],
+  "said": [
+   "Volume 4."
+  ]
+ },
+ "mute": {
+  "did": [
+   [
+    "POST",
+    "/volume",
+    {
+     "mute": true
+    }
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "unmute": {
+  "did": [
+   [
+    "POST",
+    "/volume",
+    {
+     "mute": false
+    }
+   ]
+  ],
+  "said": [
+   "Unmuted."
+  ]
+ },
+ "what's the volume?": {
+  "did": [],
+  "said": [
+   "The volume is 3 out of ten."
+  ]
+ },
+ "set the volume to 45": {
+  "did": [
+   [
+    "POST",
+    "/volume",
+    {
+     "percent": 45
+    }
+   ]
+  ],
+  "said": [
+   "Volume 4."
+  ]
+ },
+ "what's my next alarm?": {
+  "did": [],
+  "said": [
+   "You have no alarm set."
+  ]
+ },
+ "disable my 6 am alarm": {
+  "did": [],
+  "said": [
+   "You have no alarms set."
+  ]
+ },
+ "set an alarm for 6:30 am": {
+  "did": [
+   [
+    "event",
+    "timer",
+    "alarm set for 6:30 AM"
+   ]
+  ],
+  "said": [
+   "Alarm set for 6:30 AM."
+  ]
+ },
+ "wake me up at 7 am": {
+  "did": [
+   [
+    "event",
+    "timer",
+    "alarm set for 7:00 AM"
+   ]
+  ],
+  "said": [
+   "Alarm set for 7:00 AM."
+  ]
+ },
+ "set a timer for ten minutes": {
+  "did": [
+   [
+    "timer",
+    600.0,
+    "10 minutes"
+   ]
+  ],
+  "said": [
+   "Timer set for 10 minutes."
+  ]
+ },
+ "timer 30 seconds": {
+  "did": [
+   [
+    "timer",
+    30.0,
+    "30 seconds"
+   ]
+  ],
+  "said": [
+   "Timer set for 30 seconds."
+  ]
+ },
+ "set a timer": {
+  "did": [],
+  "said": [
+   "I did not catch how long. Try: set a timer for ten minutes."
+  ]
+ },
+ "how much time is left on my timer?": {
+  "did": [],
+  "said": [
+   "You have a timer with 1 minute, 30 seconds left."
+  ]
+ },
+ "cancel the timer": {
+  "did": [
+   [
+    "cancel timers"
+   ]
+  ],
+  "said": [
+   "Cancelled 2 timers and alarms."
+  ]
+ },
+ "cancel all alarms": {
+  "did": [],
+  "said": [
+   "You have no alarms set."
+  ]
+ },
+ "turn on the radio": {
+  "did": [
+   [
+    "POST",
+    "/radio",
+    {
+     "on": true
+    }
+   ],
+   [
+    "event",
+    "music",
+    "radio on"
+   ]
+  ],
+  "said": [
+   "Radio on: after each song I'll keep playing similar ones."
+  ]
+ },
+ "radio off": {
+  "did": [
+   [
+    "POST",
+    "/radio",
+    {
+     "on": false
+    }
+   ],
+   [
+    "event",
+    "music",
+    "radio off"
+   ]
+  ],
+  "said": [
+   "Radio off: I'll stop after the song you ask for."
+  ]
+ },
+ "repeat this song": {
+  "did": [
+   [
+    "POST",
+    "/repeat",
+    {
+     "on": true
+    }
+   ],
+   [
+    "event",
+    "music",
+    "repeat on"
+   ]
+  ],
+  "said": [
+   "Repeat on: I'll play this song again and again."
+  ]
+ },
+ "stop repeating": {
+  "did": [
+   [
+    "POST",
+    "/repeat",
+    {
+     "on": false
+    }
+   ],
+   [
+    "event",
+    "music",
+    "repeat off"
+   ]
+  ],
+  "said": [
+   "Repeat off."
+  ]
+ },
+ "stop the music": {
+  "did": [
+   [
+    "POST",
+    "/stop",
+    null
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "next song": {
+  "did": [
+   [
+    "POST",
+    "/next",
+    null
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "previous song": {
+  "did": [
+   [
+    "POST",
+    "/previous",
+    null
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "pause": {
+  "did": [
+   [
+    "POST",
+    "/pause",
+    {
+     "on": true
+    }
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "pause the music": {
+  "did": [
+   [
+    "POST",
+    "/pause",
+    {
+     "on": true
+    }
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "resume the music": {
+  "did": [
+   [
+    "POST",
+    "/pause",
+    {
+     "on": false
+    }
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "continue": {
+  "did": [
+   [
+    "POST",
+    "/pause",
+    {
+     "on": false
+    }
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "play from my phone": {
+  "did": [
+   [
+    "POST",
+    "/netplay",
+    {
+     "on": true
+    }
+   ],
+   [
+    "event",
+    "music",
+    "network play from Music Station"
+   ]
+  ],
+  "said": [
+   "Playing from Music Station."
+  ]
+ },
+ "what song is this?": {
+  "did": [],
+  "said": [
+   "Tum Hi Ho, by Arijit Singh, from DeskStation, on the Echo."
+  ]
+ },
+ "where is the music playing?": {
+  "did": [],
+  "said": [
+   "Tum Hi Ho, by Arijit Singh, from DeskStation, on the Echo."
+  ]
+ },
+ "play Kesariya": {
+  "did": [
+   [
+    "POST",
+    "/play",
+    {
+     "query": "Kesariya",
+     "where": "echo"
+    }
+   ]
+  ],
+  "said": [
+   "Playing Kesariya, by Someone."
+  ]
+ },
+ "can you play some deep sleep music?": {
+  "did": [
+   [
+    "POST",
+    "/play",
+    {
+     "query": "deep sleep music",
+     "where": "echo"
+    }
+   ]
+  ],
+  "said": [
+   "Playing Deep Sleep Music, by Someone."
+  ]
+ },
+ "stop": {
+  "did": [
+   [
+    "POST",
+    "/stop",
+    null
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "never mind": {
+  "did": [],
+  "said": [
+   ""
+  ]
+ },
+ "what is the capital of France?": {
+  "did": [
+   [
+    "llm",
+    "what is the capital of France?"
+   ]
+  ],
+  "said": [
+   "An answer."
+  ]
+ },
+ "I would love to hear Shape of You": {
+  "did": [
+   [
+    "llm",
+    "I would love to hear Shape of You"
+   ],
+   [
+    "POST",
+    "/play",
+    {
+     "query": "Shape of You",
+     "where": "echo"
+    }
+   ]
+  ],
+  "said": [
+   "Playing Shape Of You, by Someone."
+  ]
+ },
+ "what should I do next week?": {
+  "did": [
+   [
+    "POST",
+    "/next",
+    null
+   ]
+  ],
+  "said": [
+   ""
+  ]
+ },
+ "not joined: play on the echo": {
+  "did": [
+   [
+    "POST",
+    "/netplay",
+    {
+     "on": true
+    }
+   ],
+   [
+    "event",
+    "music",
+    "phone stream to the Echo: Playing Music Station on the Echo."
+   ]
+  ],
+  "said": [
+   "Playing Music Station on the Echo."
+  ]
+ },
+ "bridge down: volume up": {
+  "did": [
+   [
+    "POST",
+    "/volume",
+    {
+     "delta": 20
+    }
+   ]
+  ],
+  "said": [
+   "I could not change the volume."
+  ]
+ },
+ "bridge down: play Kesariya": {
+  "did": [
+   [
+    "POST",
+    "/play",
+    {
+     "query": "Kesariya",
+     "where": "echo"
+    }
+   ]
+  ],
+  "said": [
+   "Sorry, I could not play that."
+  ]
+ },
+ "bridge down: play on the echo": {
+  "did": [
+   [
+    "event",
+    "music",
+    "phone stream to the Echo: I could not reach Music Station. Is it paired and on?"
+   ]
+  ],
+  "said": [
+   "I could not reach Music Station. Is it paired and on?"
+  ]
+ },
+ "bridge down: play on desk station": {
+  "did": [
+   [
+    "event",
+    "music",
+    "phone stream to DeskStation: I could not reach the music player."
+   ]
+  ],
+  "said": [
+   "I could not reach the music player."
+  ]
+ },
+ "bridge down: radio on": {
+  "did": [
+   [
+    "POST",
+    "/radio",
+    {
+     "on": true
+    }
+   ],
+   [
+    "event",
+    "music",
+    "radio on"
+   ]
+  ],
+  "said": [
+   "I could not reach the music player."
+  ]
+ },
+ "bridge down: repeat this song": {
+  "did": [
+   [
+    "POST",
+    "/repeat",
+    {
+     "on": true
+    }
+   ],
+   [
+    "event",
+    "music",
+    "repeat on"
+   ]
+  ],
+  "said": [
+   "I could not reach the music player."
+  ]
+ },
+ "bridge down: next song": {
+  "did": [
+   [
+    "POST",
+    "/next",
+    null
+   ]
+  ],
+  "said": [
+   "Sorry, I could not play that."
+  ]
+ },
+ "bridge down: play from my phone": {
+  "did": [
+   [
+    "POST",
+    "/netplay",
+    {
+     "on": true
+    }
+   ],
+   [
+    "event",
+    "music",
+    "network play from Music Station"
+   ]
+  ],
+  "said": [
+   "I could not reach Music Station. Is it paired and on?"
+  ]
+ },
+ "bridge down: where is the music playing?": {
+  "did": [],
+  "said": [
+   "Sorry, I could not play that."
+  ]
+ },
+ "bridge down: what's the volume?": {
+  "did": [],
+  "said": [
+   "I could not change the volume."
+  ]
+ }
+}

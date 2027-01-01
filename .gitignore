@@ -1,0 +1,41 @@
+# secrets
+voice/.*_key
+voice/.*_key.*
+voice/.*_keys
+voice/.*_pass
+voice/.*_pass.*
+voice/.*_secret
+voice/.elevenlabs_state.json
+*.key
+*.token
+*-pairing.json
+*.cookie
+youtube-cookies.txt
+proxy.upstream
+proxy-rotate
+# the Echo's own files, its keys among them
+echo-backup-*/
+# private data: conversations, calls, contacts, recordings
+*.db
+*.db-*
+*.db.*
+voice/recording/
+voice/speaker-profile.npz*
+voice/recordings/
+voice/recording-metadata.jsonl
+voice/phone_contacts.json
+voice/alarms.json
+voice/.alarm_volume_restore.json
+voice/musicbridge/netplay-restore.json
+*.log
+*.log.*
+# wake word models: Amazon's own files, not ours to publish
+wake-words/
+# environments, downloads, old copies
+.venv/
+.venv-isolate/
+__pycache__/
+voice/models/
+voice/voices/*.onnx
+voice/jarvis/
+voice/archive/

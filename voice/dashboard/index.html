@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0e14">
+<title>Echo Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <div class="login-brand">
+      <img class="login-logo" src="icon.svg" alt="" width="44" height="44">
+      <div>
+        <div class="login-title">Echo Control</div>
+        <div class="muted small">Local voice &amp; music station</div>
+      </div>
+    </div>
+    <p class="muted small">Enter the dashboard password to continue.</p>
+    <div class="pw-wrap">
+      <input id="login-pw" type="password" autocomplete="current-password" placeholder="Dashboard password" required>
+      <button id="login-eye" type="button" class="btn ghost icon small" aria-label="Show password" title="Show password"></button>
+    </div>
+    <button id="login-btn" class="btn primary full" type="submit">Log in</button>
+    <p id="login-err" class="err"></p>
+    <div class="login-foot">
+      <a href="/docs" class="muted small">Agent &amp; API guide</a>
+    </div>
+  </form>
+</div>
+
+<div id="app" class="shell" hidden>
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="side-brand">
+      <img class="side-logo" src="icon.svg" alt="" width="30" height="30">
+      <div class="side-brand-text">
+        <div class="side-title">Echo Control</div>
+        <div id="side-sub" class="side-sub">Local station</div>
+      </div>
+    </div>
+    <nav id="tabs" class="tabs" aria-label="Sections"></nav>
+    <div class="side-foot">
+      <a id="side-settings" class="side-link" href="#" target="_blank" rel="noopener" hidden>Echo settings</a>
+      <a class="side-link" href="/docs" target="_blank" rel="noopener">API guide</a>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="top">
+      <div class="top-left">
+        <img class="mob-logo" src="icon.svg" alt="" width="24" height="24">
+        <div class="brand">
+          <span id="mode-dot" class="dot"></span>
+          <span id="echo-name">Echo</span>
+        </div>
+        <span id="mode-pill" class="pill">offline</span>
+      </div>
+      <div id="live-strip" class="live-strip" hidden></div>
+      <div class="top-right">
+        <button id="theme-btn" type="button" class="btn ghost small icon-btn" title="Switch theme" aria-label="Switch theme"></button>
+        <button id="logout" type="button" class="btn ghost small" title="Log out">Log out</button>
+      </div>
+    </header>
+
+    <div id="alert-bar" class="alert-bar" hidden></div>
+    <main id="view" class="view"></main>
+  </div>
+
+  <nav id="bottom-tabs" class="bottom-tabs" aria-label="Sections"></nav>
+</div>
+
+<div id="more-sheet" class="sheet" hidden>
+  <div id="more-card" class="sheet-card"></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden><div class="modal-card" id="modal-card"></div></div>
+</body>
+</html>
